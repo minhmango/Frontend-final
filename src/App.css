@@ -1,0 +1,569 @@
+@import url("https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700");
+
+@import url(https://fonts.googleapis.com/css?family=Audiowide);
+
+:root {
+  --mainColor: #fff;
+
+  --mainLightColor: rgba(235, 235, 235, 0.5);
+
+  --mainDimColor: rgb(228, 228, 228);
+}
+
+body {
+  margin: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+
+  min-width: 100vw;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: var(--mainColor);
+
+  font-family: "Audiowide";
+}
+
+.backgroundVideo {
+  position: absolute;
+
+  right: 0;
+
+  top: 0;
+
+  width: 100%;
+
+  object-fit: cover;
+
+  height: 100vh;
+
+  z-index: -1;
+
+  filter: saturate(2.5);
+}
+
+.blackScreen {
+  width: 100vw;
+
+  height: 100vh;
+
+  position: absolute;
+
+  pointer-events: none;
+
+  background-color: rgba(17, 17, 17, 0.2);
+}
+
+.music-Container {
+  width: 350px;
+
+  padding: 35px 40px;
+
+  max-height: min(92vh, 760px);
+
+  display: grid;
+
+  grid-template-rows: auto minmax(120px, 1fr) auto auto auto;
+
+  align-items: stretch;
+
+  justify-items: stretch;
+
+  gap: 10px;
+
+  text-align: center;
+
+  border-radius: 36px;
+
+  box-shadow:
+    0 0 20px rgba(26, 26, 26, 0.1),
+    0 0 40px rgba(26, 26, 26, 0.1),
+    0 0 80px rgba(26, 26, 26, 0.1);
+
+  backdrop-filter: blur(15px);
+
+  font-weight: 800;
+
+  overflow: hidden;
+}
+
+.music-Info {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.musicPlayer {
+  margin: 0;
+
+  margin-bottom: 10px;
+
+  color: var(--mainLightColor);
+}
+
+.music-Head-Name {
+  margin: 0 auto;
+
+  font-size: 1.5rem;
+
+  text-align: center;
+
+  font-family: "Roboto Slab";
+}
+
+.music-Artist-Name {
+  color: var(--mainDimColor);
+
+  margin: 4px 0;
+
+  font-size: 1.2rem;
+
+  font-weight: 400;
+}
+
+#songAvatar {
+  width: clamp(110px, 24vh, 200px);
+
+  height: clamp(110px, 24vh, 200px);
+
+  border-radius: 50%;
+
+  margin: clamp(8px, 1.8vh, 18px) 0;
+
+  position: relative;
+
+  cursor: pointer;
+
+  animation: animateAvatar 0.5s linear infinite;
+
+  flex-shrink: 0;
+}
+
+@keyframes animateAvatar {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.musicTimerDiv {
+  display: flex;
+
+  justify-content: space-between;
+
+  width: 100%;
+
+  font-weight: 600;
+}
+
+.lyricsPanel {
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lyricsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.lyricsTitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--mainLightColor);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.lyricsToggleBtn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: "Audiowide";
+  font-size: 0.72rem;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.lyricsToggleBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.lyricsContent {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: left;
+  padding-right: 8px;
+  scroll-behavior: smooth;
+}
+
+.lyricsLine {
+  margin: 0 0 10px;
+  line-height: 1.65;
+  font-size: 1.02rem;
+  font-family: "Roboto Slab";
+  font-weight: 500;
+  color: rgba(246, 246, 246, 0.6);
+  transition:
+    color 0.22s,
+    transform 0.22s,
+    text-shadow 0.22s;
+}
+
+.activeLyricLine {
+  color: #ffffff;
+  transform: translateX(3px);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
+}
+
+.lyricsExpanded .lyricsLine {
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.lyricsExpanded .lyricsContent {
+  height: 100%;
+}
+
+.lyricsContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lyricsContent::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+}
+
+.musicProgressBar {
+  width: 100%;
+  margin-bottom: 16px;
+
+  height: 10px;
+
+  border-radius: 5px;
+
+  outline: none;
+
+  filter: hue-rotate(20deg);
+
+  flex-shrink: 0;
+}
+
+.playBtn {
+  font-size: 34px;
+
+  margin: 8px 10px;
+
+  color: var(--mainColor);
+
+  cursor: pointer;
+
+  font-weight: 400;
+}
+
+.replayBtn {
+  transform: translateX(-250px); /* Di chuyển nút sang trái 10px */
+}
+
+.volumeBtn {
+  font-size: 32px;
+}
+
+.musicControler {
+  font-size: 34px;
+
+  color: var(--mainColor);
+
+  margin: 0 10px;
+}
+
+.changeBackBtn {
+  width: 200px;
+
+  height: 15px;
+
+  background-color: #eee;
+
+  position: absolute;
+
+  border-radius: 12px 12px 0 0;
+
+  bottom: 0;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+
+  transition: 0.3s;
+
+  color: #eee;
+
+  cursor: pointer;
+
+  padding: 3px 0 0 0;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+.playlistBtn {
+  width: 100px;
+
+  height: 25px;
+
+  background-color: #eee;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  border-radius: 12px 12px 12px 12px;
+  position: absolute;
+
+  left: 20px;
+
+  top: 10px;
+}
+
+.playlistBtn:hover {
+  color: #222;
+}
+
+.changeBackBtn:hover {
+  height: 30px;
+
+  color: #222;
+}
+
+.playlist {
+  width: 350px; /* Độ rộng của playlist-container */
+
+  height: 400px;
+
+  position: absolute;
+
+  left: 10px; /* Điều chỉnh khoảng cách từ bên trái */
+
+  top: 20px;
+
+  border-radius: 36px;
+
+  box-shadow:
+    0 0 20px rgba(26, 26, 26, 0.1),
+    0 0 40px rgba(26, 26, 26, 0.1),
+    0 0 80px rgba(26, 26, 26, 0.1);
+
+  backdrop-filter: blur(15px);
+
+  font-weight: 600;
+
+  overflow-y: auto;
+}
+
+.song-list {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+.song-item {
+  display: flex;
+
+  align-items: center;
+
+  margin-bottom: 10px;
+
+  cursor: pointer;
+}
+
+.song-item img {
+  width: 60px; /* Điều chỉnh kích thước hình ảnh */
+
+  height: 60px; /* Điều chỉnh kích thước hình ảnh */
+
+  margin-right: 10px;
+
+  border-radius: 50%;
+}
+
+.songArtist {
+  color: var(--mainDimColor); /* Màu chữ */
+
+  margin: 4px 0;
+
+  font-size: 0.85rem;
+
+  font-weight: 400;
+}
+.songName {
+  font-family: "Roboto Slab";
+}
+
+.playing .songName {
+  color: black; /* Màu chữ khi bài hát đang phát */
+}
+
+.playing .songArtist {
+  color: black; /* Màu chữ khi bài hát đang phát */
+}
+
+.playlist::-webkit-scrollbar {
+  width: 8px; /* Độ rộng của thanh cuộn */
+
+  border-radius: 8px; /* Bo tròn góc của thanh cuộn */
+}
+
+h1 {
+  color: var(--mainLightColor);
+}
+
+.playlist::-webkit-scrollbar-thumb {
+  background-color: --mainLightColor; /* Màu của thanh cuộn khi cuộn */
+
+  border-radius: 8px; /* Bo tròn góc của thanh cuộn */
+}
+
+.objectFitCover {
+  object-fit: cover;
+}
+
+.objectFitContain {
+  object-fit: contain;
+}
+.musicControlers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; /* Khoảng cách giữa các nút */
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.musicTimerDiv {
+  flex-shrink: 0;
+}
+
+.musicControler,
+.playBtn,
+.volumeBtn {
+  cursor: pointer;
+  color: white;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.musicControler {
+  font-size: 25px;
+}
+
+.playBtn {
+  font-size: 50px; /* Nút Play to hơn các nút khác */
+}
+
+.musicControler:hover,
+.playBtn:hover {
+  transform: scale(1.2);
+  color: #1db954; /* Màu xanh lá kiểu Spotify khi hover */
+}
+
+@media (max-width: 640px) {
+  .music-Container {
+    width: min(88vw, 360px);
+    padding: 26px 20px;
+    max-height: 90vh;
+    grid-template-rows: auto minmax(110px, 1fr) auto auto auto;
+    gap: 8px;
+  }
+
+  #songAvatar {
+    width: clamp(95px, 19vh, 145px);
+    height: clamp(95px, 19vh, 145px);
+  }
+
+  .lyricsLine {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .lyricsExpanded .lyricsLine {
+    font-size: 1.04rem;
+    line-height: 1.68;
+  }
+
+  .lyricsToggleBtn {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-height: 760px) {
+  .music-Container {
+    padding: 24px 28px;
+    gap: 8px;
+  }
+
+  .musicPlayer {
+    margin-bottom: 6px;
+  }
+
+  .musicControlers {
+    margin-top: 4px;
+    gap: 22px;
+  }
+}
+
+@media (max-height: 680px) {
+  #songAvatar {
+    width: clamp(80px, 16vh, 120px);
+    height: clamp(80px, 16vh, 120px);
+  }
+
+  .music-Head-Name {
+    font-size: 1.25rem;
+  }
+
+  .music-Artist-Name {
+    font-size: 1rem;
+  }
+}
