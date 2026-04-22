@@ -102,13 +102,16 @@ const getActiveLyricIndex = (lyricsLines, currentTime, duration) => {
   );
 };
 
+const resolveVideoPath = (videoFile) =>
+  new URL(`../Assets/Videos/${videoFile}`, import.meta.url).href;
+
 function App() {
   const firstSong = musicAPI[0] || {};
   const [currentMusicDetails, setCurrentMusicDetails] = useState({
-    songName: "NGÀY MAI NGƯỜI TA LẤY CHỒNG",
-    songArtist: "VOI BẢN ĐÔN",
-    songSrc: "./Assets/songs/ngaymainguoitalaychong.mp3",
-    songAvatar: "./Assets/Images/image1.jpg",
+    songName: firstSong.songName || "NGÀY MAI NGƯỜI TA LẤY CHỒNG",
+    songArtist: firstSong.songArtist || "VOI BẢN ĐÔN",
+    songSrc: firstSong.songSrc || "",
+    songAvatar: firstSong.songAvatar || "",
     lyrics: getLyricsLines(firstSong),
   });
   //UseStates Variables
@@ -260,12 +263,12 @@ function App() {
   };
 
   const vidArray = [
-    "./Assets/Videos/video1.mp4",
-    "./Assets/Videos/video2.mp4",
-    "./Assets/Videos/video3.mp4",
-    "./Assets/Videos/video4.mp4",
-    "./Assets/Videos/video5.mp4",
-    "./Assets/Videos/video6.mp4",
+    resolveVideoPath("video1.mp4"),
+    resolveVideoPath("video2.mp4"),
+    resolveVideoPath("video3.mp4"),
+    resolveVideoPath("video4.mp4"),
+    resolveVideoPath("video5.mp4"),
+    resolveVideoPath("video6.mp4"),
   ];
 
   const handleChangeBackground = () => {
@@ -295,7 +298,7 @@ function App() {
     <>
       <div className="container">
         <audio
-          src="./Assets/songs/ngaymainguoitalaychong.mp3"
+          src={currentMusicDetails.songSrc}
           ref={currentAudio}
           onEnded={handleNextSong}
           onTimeUpdate={handleAudioUpdate}

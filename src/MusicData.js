@@ -1,3 +1,6 @@
+const resolveAssetPath = (assetPath) =>
+  new URL(`../${assetPath.replace(/^\.\//, "")}`, import.meta.url).href;
+
 const musicAPI = [
   {
     id: 1,
@@ -202,4 +205,11 @@ const musicAPI = [
     ],
   },
 ];
-export default musicAPI;
+
+const musicAPIWithResolvedAssets = musicAPI.map((song) => ({
+  ...song,
+  songSrc: resolveAssetPath(song.songSrc),
+  songAvatar: resolveAssetPath(song.songAvatar),
+}));
+
+export default musicAPIWithResolvedAssets;
