@@ -102,6 +102,26 @@ const getActiveLyricIndex = (lyricsLines, currentTime, duration) => {
   );
 };
 
+const formatTime = (timeInSeconds) => {
+  if (!Number.isFinite(timeInSeconds)) {
+    return "00 : 00";
+  }
+  const minutes = Math.floor(timeInSeconds / 60);
+  const seconds = Math.floor(timeInSeconds % 60);
+  return `${minutes < 10 ? `0${minutes}` : minutes} : ${
+    seconds < 10 ? `0${seconds}` : seconds
+  }`;
+};
+
+const getRandomIndex = (length) => {
+  if (!length) {
+    return 0;
+  }
+  const buffer = new Uint32Array(1);
+  crypto.getRandomValues(buffer);
+  return buffer[0] % length;
+};
+
 const videoModules = import.meta.glob("../Assets/Videos/*", {
   eager: true,
   import: "default",
@@ -131,6 +151,7 @@ function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaylistVisible, setIsPlaylistVisible] = useState(false);
   const [activeLyricIndex, setActiveLyricIndex] = useState(0);
+  const [isShuffleOn, setIsShuffleOn] = useState(false);
 
   const togglePlaylist = () => {
     setIsPlaylistVisible(!isPlaylistVisible);
@@ -198,6 +219,22 @@ function App() {
   };
 
   const handleNextSong = () => {
+    if (musicAPI.length === 0) {
+      return;
+    }
+
+    if (isShuffleOn) {
+      let nextIndex = getRandomIndex(musicAPI.length);
+      if (musicAPI.length > 1) {
+        while (nextIndex === musicIndex) {
+          nextIndex = getRandomIndex(musicAPI.length);
+        }
+      }
+      setMusicIndex(nextIndex);
+      updateCurrentMusicDetails(nextIndex);
+      return;
+    }
+
     if (musicIndex >= musicAPI.length - 1) {
       let setNumber = 0;
       setMusicIndex(setNumber);
@@ -236,22 +273,19 @@ function App() {
     setIsAudioPlaying(true);
   };
 
+  const handleLoadedMetadata = () => {
+    setMusicTotalLength(formatTime(currentAudio.current.duration));
+    setMusicCurrentTime(formatTime(currentAudio.current.currentTime));
+  };
+
   const handleAudioUpdate = () => {
     //Input total length of the audio
-    let minutes = Math.floor(currentAudio.current.duration / 60);
-    let seconds = Math.floor(currentAudio.current.duration % 60);
-    let musicTotalLength0 = `${minutes < 10 ? `0${minutes}` : minutes} : ${
-      seconds < 10 ? `0${seconds}` : seconds
-    }`;
-    setMusicTotalLength(musicTotalLength0);
+    if (Number.isFinite(currentAudio.current.duration)) {
+      setMusicTotalLength(formatTime(currentAudio.current.duration));
+    }
 
     //Input Music Current Time
-    let currentMin = Math.floor(currentAudio.current.currentTime / 60);
-    let currentSec = Math.floor(currentAudio.current.currentTime % 60);
-    let musicCurrentT = `${currentMin < 10 ? `0${currentMin}` : currentMin} : ${
-      currentSec < 10 ? `0${currentSec}` : currentSec
-    }`;
-    setMusicCurrentTime(musicCurrentT);
+    setMusicCurrentTime(formatTime(currentAudio.current.currentTime));
 
     const progress = parseInt(
       (currentAudio.current.currentTime / currentAudio.current.duration) * 100,
@@ -307,6 +341,7 @@ function App() {
           src={currentMusicDetails.songSrc}
           ref={currentAudio}
           onEnded={handleNextSong}
+          onLoadedMetadata={handleLoadedMetadata}
           onTimeUpdate={handleAudioUpdate}
         ></audio>
         <video
@@ -363,6 +398,12 @@ function App() {
             onChange={handleMusicProgressBar}
           />
           <div className="musicControlers">
+            <i
+              className={`fa-solid fa-shuffle musicControler ${
+                isShuffleOn ? "shuffleActive" : ""
+              }`}
+              onClick={() => setIsShuffleOn((prev) => !prev)}
+            ></i>
             <i
               className="fa-solid fa-redo musicControler "
               onClick={handleReplay}

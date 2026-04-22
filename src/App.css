@@ -479,6 +479,10 @@ h1 {
   color: #1db954; /* Màu xanh lá kiểu Spotify khi hover */
 }
 
+.shuffleActive {
+  color: #1db954;
+}
+
 @media (max-width: 640px) {
   .music-Container {
     width: min(88vw, 360px);
