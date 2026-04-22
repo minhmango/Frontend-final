@@ -1,5 +1,18 @@
-const resolveAssetPath = (assetPath) =>
-  new URL(`../${assetPath.replace(/^\.\//, "")}`, import.meta.url).href;
+const songModules = import.meta.glob("../Assets/songs/*", {
+  eager: true,
+  import: "default",
+});
+
+const imageModules = import.meta.glob("../Assets/Images/*", {
+  eager: true,
+  import: "default",
+});
+
+const resolveModuleAsset = (assetPath, folder, moduleMap) => {
+  const fileName = assetPath.split("/").pop();
+  const key = `../Assets/${folder}/${fileName}`;
+  return moduleMap[key] || assetPath;
+};
 
 const musicAPI = [
   {
@@ -208,8 +221,8 @@ const musicAPI = [
 
 const musicAPIWithResolvedAssets = musicAPI.map((song) => ({
   ...song,
-  songSrc: resolveAssetPath(song.songSrc),
-  songAvatar: resolveAssetPath(song.songAvatar),
+  songSrc: resolveModuleAsset(song.songSrc, "songs", songModules),
+  songAvatar: resolveModuleAsset(song.songAvatar, "Images", imageModules),
 }));
 
 export default musicAPIWithResolvedAssets;

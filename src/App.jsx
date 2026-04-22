@@ -102,8 +102,15 @@ const getActiveLyricIndex = (lyricsLines, currentTime, duration) => {
   );
 };
 
-const resolveVideoPath = (videoFile) =>
-  new URL(`../Assets/Videos/${videoFile}`, import.meta.url).href;
+const videoModules = import.meta.glob("../Assets/Videos/*", {
+  eager: true,
+  import: "default",
+});
+
+const resolveVideoPath = (videoFile) => {
+  const key = `../Assets/Videos/${videoFile}`;
+  return videoModules[key] || "";
+};
 
 function App() {
   const firstSong = musicAPI[0] || {};
@@ -123,7 +130,6 @@ function App() {
   const [videoIndex, setVideoIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaylistVisible, setIsPlaylistVisible] = useState(false);
-  const [isLyricsExpanded, setIsLyricsExpanded] = useState(true);
   const [activeLyricIndex, setActiveLyricIndex] = useState(0);
 
   const togglePlaylist = () => {
@@ -151,7 +157,7 @@ function App() {
     if (lyricsContentRef.current) {
       lyricsContentRef.current.scrollTop = 0;
     }
-  }, [currentMusicDetails.songName, isLyricsExpanded]);
+  }, [currentMusicDetails.songName]);
 
   useEffect(() => {
     const activeLine = lyricsLineRefs.current[activeLyricIndex];
@@ -327,18 +333,9 @@ function App() {
               id="songAvatar"
             />
           </div>
-          <div
-            className={`lyricsPanel ${isLyricsExpanded ? "lyricsExpanded" : ""}`}
-          >
+          <div className="lyricsPanel">
             <div className="lyricsHeader">
               <p className="lyricsTitle">Lyrics</p>
-              <button
-                type="button"
-                className="lyricsToggleBtn"
-                onClick={() => setIsLyricsExpanded((prev) => !prev)}
-              >
-                {isLyricsExpanded ? "Thu gọn" : "Phóng to"}
-              </button>
             </div>
             <div className="lyricsContent" ref={lyricsContentRef}>
               {currentMusicDetails.lyrics?.map((line, index) => (
